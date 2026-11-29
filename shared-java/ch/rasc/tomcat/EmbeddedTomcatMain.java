@@ -44,6 +44,10 @@ public final class EmbeddedTomcatMain {
     }
 
     public static void main(String[] args) throws Exception {
+        if (args.length == 1 && ("--version".equals(args[0]) || "-V".equals(args[0]))) {
+            System.out.println(org.apache.catalina.util.ServerInfo.getServerInfo());
+            return;
+        }
         LauncherArguments launcherArguments = LauncherArguments.parse(args);
         ContextConfiguration contextConfiguration = ContextXmlParser.parse(launcherArguments.contextXml());
 
@@ -114,7 +118,7 @@ public final class EmbeddedTomcatMain {
 
         System.out.println("Embedded Tomcat started");
         System.out.println("  URL: http://" + launcherArguments.host() + ':' + launcherArguments.port() + launcherArguments.contextPath());
-        System.out.println("  Webapp: " + webappDirectory);
+        System.out.println("  Webapp: " + webappDirectory.toRealPath());
         System.out.println("  Webapp mode: " + (explodedWebapp ? "exploded" : "source"));
         if (!explodedWebapp) {
             System.out.println("  Classes: " + classesDirectory);
